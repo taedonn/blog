@@ -199,7 +199,8 @@ sass:
 compress_html:
   clippings: all
   comments: all
-  endings: all
+  # 닫는 태그(</head> 등)를 지우지 않도록 비워 둡니다. 네이버 소유 확인에서 태그를 찾지 못하는 문제를 막기 위함입니다.
+  endings:
   profile: false
   blanklines: false
   ignore:
