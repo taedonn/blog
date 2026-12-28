@@ -1,56 +1,50 @@
-# Chirpy Starter
+# taedonn
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+개발하면서 정리한 내용, 에러 해결 과정, 코드 리뷰를 기록하는 기술 블로그입니다.
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+**<https://blog.taedonn.com>**
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+## 기술 스택
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
+- [Jekyll](https://jekyllrb.com/) 4
+- [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 7.6
+- Ruby 3.4
+- GitHub Pages, GitHub Actions
+
+## 로컬 실행
+
+Ruby 3.4가 필요합니다. Windows에서는 [RubyInstaller](https://rubyinstaller.org/downloads/)의 **Ruby+Devkit 3.4.x (x64)** 를 설치합니다.
 
 ```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+bundle install
+bundle exec jekyll serve --livereload
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+<http://127.0.0.1:4000>에서 확인할 수 있습니다. `_config.yml`을 수정했을 때는 서버를 다시 시작해야 합니다.
 
-## Prerequisites
+## 포스트 작성
 
-Follow the instructions in the [Jekyll Docs](https://jekyllrb.com/docs/installation/) to complete the installation of
-the basic environment. [Git](https://git-scm.com/) also needs to be installed.
+`_posts/YYYY-MM-DD-번호.md` 파일을 만듭니다. 파일명의 번호가 주소가 됩니다. 예를 들어 `2023-12-04-37.md`의 주소는 `/posts/37/`입니다.
 
-## Installation
-
-Sign in to GitHub and [**use this template**][use-template] to generate a brand new repository and name it
-`USERNAME.github.io`, where `USERNAME` represents your GitHub username.
-
-Then clone it to your local machine and run:
-
-```console
-$ bundle
+```yaml
+---
+title: "[Next.js] 포스트 제목"
+description: "검색 결과와 목록에 표시할 한두 문장 요약"
+date: 2023-12-04 10:23:00 +0900
+categories: [Framework, Next.js]
+tags: [next.js, seo]
+image:
+    path: /assets/img/2023-12-04-37/2023-12-04-37-1.png
+    alt: 이미지 설명 또는 출처
+---
 ```
 
-## Usage
+이미지는 포스트 파일명과 같은 이름의 폴더(`assets/img/YYYY-MM-DD-번호/`)에 넣습니다.
 
-Please see the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy#documentation).
+## 배포
 
-## License
+`main` 브랜치에 푸시하면 GitHub Actions가 빌드와 링크 검사를 거쳐 GitHub Pages에 배포합니다. `README.md`, `LICENSE`, `.gitignore`만 수정한 경우에는 배포하지 않습니다.
 
-This work is published under [MIT][mit] License.
+## 라이선스
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[use-template]: https://github.com/cotes2020/chirpy-starter/generate
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+[MIT](LICENSE) 라이선스인 [Chirpy Starter](https://github.com/cotes2020/chirpy-starter)를 바탕으로 만들었습니다.
